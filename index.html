@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gourmet Garden · جورميه جاردن — مطبخٌ راقٍ في حضن الطبيعة · عمّان</title>
+<meta name="description" content="Gourmet Garden — مطبخٌ راقٍ في حضن الطبيعة، في قلب عمّان. مأكولات طازجة وأجواء حديقة أنيقة تحت سماءٍ مفتوحة. مفتوح يوميًا 9:00 ص – 1:00 ص.">
+<meta name="theme-color" content="#123128">
+<meta property="og:title" content="Gourmet Garden · جورميه جاردن — عمّان">
+<meta property="og:description" content="مطبخٌ راقٍ في حضن الطبيعة. مأكولات طازجة وأجواء حديقة أنيقة في عمّان.">
+<meta property="og:type" content="restaurant">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#123128;
+  --forest-deep:#0c231c;
+  --forest-2:#1b4536;
+  --cream:#f5efe1;
+  --cream-2:#ece2cd;
+  --brass:#c8a15a;
+  --brass-deep:#a9863f;
+  --brass-soft:#e0c288;
+  --sage:#7c9a82;
+  --ink:#16211c;
+  --ink-soft:#3f4d44;
+  --paper-on-forest:#e9e2d2;
+
+  --ff-display:"Fraunces",Georgia,serif;
+  --ff-ar-head:"Amiri",Georgia,serif;
+  --ff-body:"Tajawal","Segoe UI",system-ui,sans-serif;
+
+  --pad-x:clamp(1.15rem,5vw,4.5rem);
+  --maxw:1180px;
+  --radius:14px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--ff-body);
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.75;
+  font-weight:400;
+  overflow-x:hidden;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+::selection{background:var(--brass);color:var(--forest-deep)}
+
+h1,h2,h3{font-family:var(--ff-ar-head);font-weight:700;line-height:1.2;letter-spacing:0}
+.latin{font-family:var(--ff-display);letter-spacing:.01em}
+
+/* ---------- shared bits ---------- */
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad-x)}
+.eyebrow{
+  font-family:var(--ff-body);
+  font-size:.72rem;
+  font-weight:500;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--brass-deep);
+  display:inline-flex;align-items:center;gap:.7rem;
+  margin-bottom:1.1rem;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--brass);opacity:.8}
+section .eyebrow.center{justify-content:center}
+.section{padding-block:clamp(3.6rem,9vw,7rem)}
+.section-title{
+  font-size:clamp(2rem,7vw,3.4rem);
+  line-height:1.15;
+}
+.lead{
+  font-size:clamp(1.02rem,2.7vw,1.22rem);
+  color:var(--ink-soft);
+  max-width:56ch;
+  font-weight:300;
+}
+.on-forest{background:var(--forest);color:var(--paper-on-forest)}
+.on-forest .section-title,.on-forest h3{color:var(--cream)}
+.on-forest .lead{color:#c3cabf}
+.on-forest .eyebrow{color:var(--brass-soft)}
+.on-forest .eyebrow::before{background:var(--brass-soft)}
+
+/* botanical divider */
+.branch-div{display:block;margin:0 auto;width:min(220px,60%);height:auto;color:var(--brass);opacity:.85}
+
+/* ---------- header ---------- */
+.hdr{
+  position:fixed;inset-block-start:0;inset-inline:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.15rem var(--pad-x);
+  transition:padding .4s var(--ease),background .4s var(--ease),box-shadow .4s var(--ease),backdrop-filter .4s var(--ease);
+}
+.hdr.scrolled{
+  padding-block:.6rem;
+  background:rgba(12,35,28,.86);
+  backdrop-filter:blur(12px) saturate(1.2);
+  box-shadow:0 1px 0 rgba(200,161,90,.22);
+}
+.brand{display:flex;flex-direction:column;line-height:1;gap:.18rem}
+.brand .mark{
+  font-family:var(--ff-display);
+  font-weight:500;
+  font-size:clamp(1.15rem,3.6vw,1.5rem);
+  letter-spacing:.02em;
+  color:var(--cream);
+  display:flex;align-items:baseline;gap:.4rem;
+}
+.brand .mark b{font-weight:500;color:var(--brass-soft);font-style:italic}
+.brand .sub{
+  font-family:var(--ff-ar-head);
+  font-size:.82rem;color:var(--brass-soft);letter-spacing:.06em;
+  opacity:.92;
+}
+.hdr.scrolled .brand .mark{font-size:clamp(1.05rem,3.4vw,1.32rem)}
+.nav-desktop{display:none}
+.nav-desktop a{
+  font-size:.86rem;font-weight:500;color:var(--cream);opacity:.82;
+  padding:.4rem .2rem;position:relative;transition:opacity .25s;
+}
+.nav-desktop a::after{
+  content:"";position:absolute;inset-block-end:0;inset-inline-start:0;width:0;height:1px;
+  background:var(--brass-soft);transition:width .3s var(--ease);
+}
+.nav-desktop a:hover{opacity:1}
+.nav-desktop a:hover::after{width:100%}
+.hdr-cta{
+  display:inline-flex;align-items:center;gap:.5rem;
+  min-height:44px;padding:.55rem 1.15rem;
+  border:1px solid var(--brass);border-radius:100px;
+  color:var(--cream);font-weight:500;font-size:.85rem;
+  transition:background .3s var(--ease),color .3s var(--ease),transform .2s var(--ease);
+}
+.hdr-cta:hover{background:var(--brass);color:var(--forest-deep)}
+.hdr-cta:active{transform:scale(.97)}
+.hdr-cta svg{width:17px;height:17px}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 var(--pad-x) clamp(2.5rem,7vw,4.5rem);
+  color:var(--cream);
+  isolation:isolate;overflow:hidden;
+}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero-media::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to top,var(--forest-deep) 4%,rgba(12,35,28,.35) 42%,rgba(12,35,28,.62) 100%),
+    radial-gradient(120% 80% at 70% 20%,rgba(18,49,40,.15),rgba(12,35,28,.7));
+}
+.hero-branch{
+  position:absolute;z-index:-1;color:var(--brass-soft);
+  inset-block-start:clamp(4.2rem,14vh,8rem);inset-inline-end:-2%;
+  width:min(46%,320px);height:auto;opacity:.55;
+  pointer-events:none;
+}
+.hero-inner{max-width:var(--maxw);margin-inline:auto;width:100%}
+.hero .kicker{
+  font-family:var(--ff-body);font-weight:500;
+  letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;
+  color:var(--brass-soft);margin-bottom:1.3rem;display:block;
+}
+.hero-logotype{
+  font-family:var(--ff-display);
+  font-weight:300;
+  font-size:clamp(3.1rem,15vw,7.2rem);
+  line-height:.92;
+  letter-spacing:-.01em;
+  margin-bottom:.2rem;
+}
+.hero-logotype em{font-style:italic;color:var(--brass-soft);font-weight:400}
+.hero-ar{
+  font-family:var(--ff-ar-head);
+  font-size:clamp(1.35rem,5.5vw,2.2rem);
+  color:var(--cream);font-weight:400;margin-bottom:1.4rem;
+}
+.hero-tag{
+  font-size:clamp(1.02rem,3vw,1.25rem);
+  max-width:40ch;color:#dfe4d9;font-weight:300;margin-bottom:2rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  min-height:52px;padding:.85rem 1.7rem;border-radius:100px;
+  font-family:var(--ff-body);font-weight:700;font-size:1rem;
+  transition:transform .22s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease),color .3s var(--ease);
+  cursor:pointer;border:1px solid transparent;
+}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--brass);color:var(--forest-deep);box-shadow:0 10px 30px -10px rgba(200,161,90,.6)}
+.btn-primary:hover{background:var(--brass-soft);transform:translateY(-2px);box-shadow:0 16px 38px -12px rgba(200,161,90,.72)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{border-color:rgba(233,226,210,.4);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--brass-soft);background:rgba(245,239,225,.06);transform:translateY(-2px)}
+.hero-scroll{
+  position:absolute;inset-block-end:1.3rem;inset-inline-start:50%;transform:translateX(50%);
+  font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass-soft);
+  opacity:.7;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+}
+.hero-scroll span{width:1px;height:34px;background:linear-gradient(var(--brass-soft),transparent);animation:scrollpulse 2.4s var(--ease) infinite}
+@keyframes scrollpulse{0%,100%{transform:scaleY(.4);opacity:.4;transform-origin:top}50%{transform:scaleY(1);opacity:1;transform-origin:top}}
+
+/* ---------- about ---------- */
+.about{background:var(--cream)}
+.about-grid{display:grid;gap:clamp(2rem,5vw,3.5rem);align-items:center}
+.about-copy p{margin-top:1.2rem;color:var(--ink-soft);font-weight:300;font-size:clamp(1rem,2.6vw,1.12rem)}
+.about-figure{position:relative}
+.about-figure .frame{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  aspect-ratio:4/5;box-shadow:0 30px 60px -30px rgba(18,49,40,.45);
+}
+.about-figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.about-figure:hover img{transform:scale(1.05)}
+.about-figure .tag{
+  position:absolute;inset-block-end:1rem;inset-inline-start:1rem;
+  background:var(--forest);color:var(--cream);
+  padding:.6rem 1.1rem;border-radius:100px;font-size:.82rem;font-weight:500;
+  border:1px solid rgba(200,161,90,.4);
+  display:flex;align-items:center;gap:.5rem;
+}
+.about-figure .tag b{color:var(--brass-soft);font-family:var(--ff-display);font-weight:500}
+.stats{display:flex;flex-wrap:wrap;gap:1.6rem 2.4rem;margin-top:2.2rem;padding-top:2rem;border-top:1px solid var(--cream-2)}
+.stat .n{font-family:var(--ff-display);font-size:clamp(1.8rem,6vw,2.6rem);font-weight:400;color:var(--forest);line-height:1;display:block}
+.stat .n em{font-style:italic;color:var(--brass-deep)}
+.stat .l{font-size:.8rem;color:var(--ink-soft);letter-spacing:.04em;margin-top:.35rem}
+
+/* ---------- menu ---------- */
+.menu{background:var(--forest);position:relative;overflow:hidden}
+.menu-head{text-align:center;margin-bottom:clamp(2.4rem,6vw,3.6rem)}
+.menu-head .lead{margin-inline:auto}
+.menu-grid{display:grid;gap:clamp(2rem,5vw,3rem)}
+.menu-cat{}
+.menu-cat h3{
+  font-size:clamp(1.4rem,4.5vw,1.85rem);color:var(--cream);
+  display:flex;align-items:baseline;gap:.7rem;margin-bottom:1.4rem;
+}
+.menu-cat h3 .en{font-family:var(--ff-display);font-style:italic;font-weight:400;font-size:.7em;color:var(--brass-soft);letter-spacing:.02em}
+.dish{display:flex;align-items:baseline;gap:.6rem;padding-block:.72rem;border-bottom:1px solid rgba(200,161,90,.14)}
+.dish:last-child{border-bottom:0}
+.dish .d-name{font-weight:500;color:var(--cream);font-size:1.04rem;flex:none;max-width:70%}
+.dish .d-name small{display:block;font-family:var(--ff-body);font-weight:300;font-size:.78rem;color:#9fb0a4;letter-spacing:.02em;margin-top:.05rem}
+.dish .d-dots{flex:1;border-bottom:1px dotted rgba(200,161,90,.4);transform:translateY(-4px)}
+.dish .d-price{flex:none;font-family:var(--ff-display);font-weight:500;color:var(--brass-soft);font-size:1.05rem;white-space:nowrap}
+.dish .d-price span{font-family:var(--ff-body);font-size:.68rem;color:#9fb0a4;font-weight:400;margin-inline-start:.15rem}
+.menu-note{text-align:center;margin-top:clamp(2.2rem,5vw,3rem);font-size:.82rem;color:#9fb0a4;letter-spacing:.03em}
+
+/* ---------- gallery ---------- */
+.gallery{background:var(--cream-2)}
+.gal-grid{display:grid;grid-template-columns:1fr;gap:.9rem}
+.gal-item{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  aspect-ratio:3/2;box-shadow:0 18px 40px -26px rgba(18,49,40,.5);
+}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease)}
+.gal-item:hover img,.gal-item:focus-within img{transform:scale(1.08)}
+.gal-item::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(12,35,28,.4),transparent 55%);
+  opacity:0;transition:opacity .4s var(--ease);
+}
+.gal-item:hover::after{opacity:1}
+
+/* ---------- visit (hours + map) ---------- */
+.visit{background:var(--forest);color:var(--paper-on-forest)}
+.visit-grid{display:grid;gap:clamp(1.6rem,4vw,2.6rem)}
+.hours-card{
+  background:linear-gradient(180deg,rgba(27,69,54,.55),rgba(12,35,28,.2));
+  border:1px solid rgba(200,161,90,.24);border-radius:var(--radius);
+  padding:clamp(1.5rem,4vw,2.3rem);
+}
+.hours-card h3{color:var(--cream);font-size:clamp(1.3rem,4vw,1.7rem);margin-bottom:1.1rem}
+.hours-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.9rem;border-bottom:1px solid rgba(200,161,90,.14)}
+.hours-row:last-of-type{border-bottom:0}
+.hours-row .day{font-weight:500;color:var(--cream)}
+.hours-row .time{font-family:var(--ff-display);color:var(--brass-soft);font-size:1.05rem}
+.open-pill{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.3rem;font-size:.82rem;font-weight:500;color:var(--cream);
+  background:rgba(124,154,130,.18);border:1px solid rgba(124,154,130,.5);padding:.4rem .9rem;border-radius:100px}
+.open-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 0 rgba(124,154,130,.6);animation:beat 2.4s ease-out infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(124,154,130,.55)}70%{box-shadow:0 0 0 9px rgba(124,154,130,0)}100%{box-shadow:0 0 0 0 rgba(124,154,130,0)}}
+.addr{margin-top:1.4rem;color:#c3cabf;font-weight:300;font-size:.98rem;line-height:1.7}
+.addr b{display:block;color:var(--cream);font-family:var(--ff-ar-head);font-weight:400;font-size:1.05rem;margin-bottom:.2rem}
+.map-wrap{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(200,161,90,.24);min-height:280px}
+.map-wrap iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:saturate(.92)}
+.dir-btn{
+  display:inline-flex;align-items:center;gap:.55rem;margin-top:1.3rem;
+  min-height:48px;padding:.7rem 1.4rem;border-radius:100px;
+  background:var(--cream);color:var(--forest-deep);font-weight:700;font-size:.95rem;
+  transition:transform .22s var(--ease),background .3s var(--ease);
+}
+.dir-btn:hover{background:var(--brass-soft);transform:translateY(-2px)}
+.dir-btn svg{width:19px;height:19px}
+
+/* ---------- contact ---------- */
+.contact{background:var(--cream);text-align:center}
+.contact-inner{max-width:640px;margin-inline:auto}
+.contact .section-title{margin-bottom:.6rem}
+.contact .lead{margin-inline:auto;margin-bottom:2.2rem}
+.wa-card{
+  background:var(--forest);border-radius:22px;padding:clamp(2rem,6vw,3.2rem);
+  color:var(--cream);position:relative;overflow:hidden;
+  box-shadow:0 40px 80px -40px rgba(18,49,40,.6);
+}
+.wa-card .branch-bg{position:absolute;inset-block-start:-8%;inset-inline-start:-6%;width:200px;color:var(--brass);opacity:.14;pointer-events:none}
+.wa-card h3{font-size:clamp(1.5rem,5vw,2rem);color:var(--cream);margin-bottom:.5rem}
+.wa-card p{color:#c3cabf;font-weight:300;margin-bottom:1.8rem}
+.wa-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.7rem;width:100%;
+  min-height:58px;padding:.9rem 1.8rem;border-radius:100px;
+  background:#25D366;color:#05331b;font-weight:700;font-size:1.08rem;
+  transition:transform .22s var(--ease),box-shadow .3s var(--ease),filter .3s var(--ease);
+  box-shadow:0 14px 34px -12px rgba(37,211,102,.55);
+}
+.wa-btn:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 20px 44px -14px rgba(37,211,102,.7)}
+.wa-btn:active{transform:translateY(0)}
+.wa-btn svg{width:24px;height:24px}
+.phone-line{margin-top:1.3rem;font-family:var(--ff-display);font-size:1.15rem;color:var(--brass-soft);direction:ltr;letter-spacing:.02em}
+.socials{display:flex;gap:.9rem;justify-content:center;margin-top:1.6rem}
+.socials a{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(245,239,225,.2);color:var(--cream);transition:all .3s var(--ease);
+}
+.socials a:hover{border-color:var(--brass-soft);color:var(--brass-soft);transform:translateY(-3px)}
+.socials svg{width:19px;height:19px}
+
+/* ---------- footer ---------- */
+.foot{background:var(--forest-deep);color:#9fb0a4;text-align:center;padding:clamp(2.4rem,6vw,3.4rem) var(--pad-x)}
+.foot .logotype{font-family:var(--ff-display);font-size:1.6rem;color:var(--cream);font-weight:400;letter-spacing:.02em;margin-bottom:.4rem}
+.foot .logotype em{font-style:italic;color:var(--brass-soft)}
+.foot .sub{font-family:var(--ff-ar-head);color:var(--brass-soft);font-size:.95rem;margin-bottom:1.4rem}
+.foot .row{font-size:.85rem;line-height:1.9;color:#8a9c90}
+.foot .divider{width:60px;height:1px;background:var(--brass);opacity:.5;margin:1.4rem auto}
+.foot .credit{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-soft)}
+
+/* ---------- reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+
+/* hero entrance */
+.hero .anim{opacity:0;transform:translateY(24px);animation:heroUp 1s var(--ease) forwards}
+.hero .a1{animation-delay:.25s}
+.hero .a2{animation-delay:.42s}
+.hero .a3{animation-delay:.58s}
+.hero .a4{animation-delay:.74s}
+.hero .a5{animation-delay:.9s}
+@keyframes heroUp{to{opacity:1;transform:none}}
+
+/* branch draw */
+.draw{stroke-dasharray:var(--len,900);stroke-dashoffset:var(--len,900);animation:draw 2.6s var(--ease) forwards;animation-delay:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- responsive ---------- */
+@media (min-width:720px){
+  .nav-desktop{display:flex;gap:1.9rem;align-items:center}
+  .about-grid{grid-template-columns:1.05fr .95fr}
+  .about-figure{order:2}
+  .menu-grid{grid-template-columns:1fr 1fr;column-gap:clamp(2.5rem,6vw,4.5rem)}
+  .gal-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr}
+  .gal-item.tall{grid-row:span 2;aspect-ratio:auto}
+  .gal-item.wide{grid-column:span 2}
+  .visit-grid{grid-template-columns:.95fr 1.05fr;align-items:stretch}
+  .visit-grid .map-col{display:flex;flex-direction:column}
+  .wa-btn{width:auto;padding-inline:3rem}
+}
+@media (min-width:1040px){
+  .hero-logotype{font-size:clamp(5rem,9vw,8rem)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+  .hero .anim{opacity:1;transform:none}
+  .draw{stroke-dashoffset:0}
+  .hero-scroll span{animation:none}
+  .open-pill .dot{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <a href="#top" class="brand" aria-label="Gourmet Garden — الصفحة الرئيسية">
+    <span class="mark latin">Gourmet <b>Garden</b></span>
+    <span class="sub">جورميه جاردن · عمّان</span>
+  </a>
+  <nav class="nav-desktop" aria-label="التنقل">
+    <a href="#about">عن المطعم</a>
+    <a href="#menu">القائمة</a>
+    <a href="#gallery">المعرض</a>
+    <a href="#visit">الزيارة</a>
+  </nav>
+  <a class="hdr-cta" href="https://wa.me/962796868221" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.6.1-.2.3-.7 1-.9 1.1-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5-.1-.2-.6-1.5-.9-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.3 15 3.9 13.5 3.9 12 3.9 7.5 7.5 3.9 12 3.9S20.1 7.5 20.1 12 16.5 20.3 12 20.3z"/></svg>
+    احجز عبر واتساب
+  </a>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-media">
+    <img src="./assets/photo-5.jpg" alt="تراس الحديقة في Gourmet Garden ليلاً تحت عريشة خشبية ونخيل" fetchpriority="high" width="1125" height="2000">
+  </div>
+  <!-- signature botanical branch, draws on load -->
+  <svg class="hero-branch" viewBox="0 0 200 320" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path class="draw" style="--len:340" d="M100 315 C100 250 96 200 80 150 C70 118 60 92 66 58"/>
+      <path class="draw" style="--len:120" d="M84 210 C60 196 42 190 24 196"/>
+      <path class="draw" style="--len:120" d="M88 168 C112 150 130 146 150 152"/>
+      <path class="draw" style="--len:110" d="M74 130 C52 120 38 112 30 96"/>
+      <path class="draw" style="--len:110" d="M70 92 C88 74 100 64 98 40"/>
+    </g>
+    <g fill="currentColor" opacity=".9">
+      <ellipse cx="20" cy="197" rx="9" ry="4" transform="rotate(-24 20 197)"/>
+      <ellipse cx="154" cy="153" rx="9" ry="4" transform="rotate(20 154 153)"/>
+      <ellipse cx="26" cy="93" rx="8" ry="3.6" transform="rotate(-40 26 93)"/>
+      <ellipse cx="99" cy="35" rx="8" ry="3.6" transform="rotate(-6 99 35)"/>
+      <ellipse cx="63" cy="53" rx="7" ry="3.4" transform="rotate(-58 63 53)"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <span class="kicker anim a1">Botanical Gourmet Dining · Amman</span>
+    <h1 class="hero-logotype anim a2 latin">Gourmet<br><em>Garden</em></h1>
+    <p class="hero-ar anim a3">مطبخٌ راقٍ في حضن الطبيعة</p>
+    <p class="hero-tag anim a4">في قلب عمّان، طاولةٌ خضراء تحت السماء المفتوحة — نكهاتٌ طازجة، وأجواءٌ تُشبه الحديقة.</p>
+    <div class="hero-actions anim a5">
+      <a class="btn btn-primary" href="https://wa.me/962796868221" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.3 15 3.9 13.5 3.9 12 3.9 7.5 7.5 3.9 12 3.9S20.1 7.5 20.1 12 16.5 20.3 12 20.3zM17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.6.1-.2.3-.7 1-.9 1.1-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5-.1-.2-.6-1.5-.9-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3z"/></svg>
+        احجز طاولتك
+      </a>
+      <a class="btn btn-ghost" href="#menu">استعرض القائمة</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true"><span></span>SCROLL</div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <span class="eyebrow">حكايتنا · Our Story</span>
+      <h2 class="section-title">حديقةٌ على الطاولة</h2>
+      <p>في زاويةٍ هادئة من عمّان، حيث يتمايل النخيل فوق عريشةٍ خشبية، وُلد <span class="latin" style="font-style:italic;color:var(--brass-deep)">Gourmet Garden</span> — مساحةٌ تجمع دفء الحديقة بأناقة المطبخ الراقي.</p>
+      <p>نختار مكوّناتنا طازجةً كل صباح، ونطهوها بلمسةٍ تحترم البساطة: أطباقٌ نظيفة، خضارٌ ملوّنة، ونكهاتٌ تُوازن بين الشرق والبحر المتوسط. تناولْ طعامك تحت السماء، بين الأخضر والضوء الذهبي.</p>
+      <div class="stats">
+        <div class="stat"><span class="n latin"><em>4.2</em></span><span class="l">تقييم الضيوف على خرائط جوجل</span></div>
+        <div class="stat"><span class="n latin">9<em>ص</em>–1<em>ص</em></span><span class="l">مفتوح يوميًا بلا انقطاع</span></div>
+        <div class="stat"><span class="n latin">100٪</span><span class="l">مكوّناتٌ طازجة يوميًا</span></div>
+      </div>
+    </div>
+    <figure class="about-figure reveal d1">
+      <div class="frame">
+        <img src="./assets/photo-2.jpg" alt="طبق سلمون مشوي مع خضار طازجة في Gourmet Garden" loading="lazy" width="775" height="775">
+      </div>
+      <figcaption class="tag"><span class="latin"><b>◍</b></span> طبق اليوم · سلمون الحديقة</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="section menu on-forest" id="menu">
+  <div class="wrap">
+    <div class="menu-head reveal">
+      <span class="eyebrow center">قائمتنا · The Menu</span>
+      <h2 class="section-title">من الحديقة إلى طاولتك</h2>
+      <p class="lead">مختاراتٌ من مطبخنا — نكهاتٌ موسمية تتبدّل مع طزاجة اليوم. الأسعار بالدينار الأردني.</p>
+    </div>
+
+    <div class="menu-grid">
+      <!-- المقبلات -->
+      <div class="menu-cat reveal">
+        <h3>المقبلات <span class="en">Starters</span></h3>
+        <div class="dish"><span class="d-name">حمّص بالكمأة والزيت<small>Truffle hummus</small></span><span class="d-dots"></span><span class="d-price">4.50<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">بروسكيتا الطماطم والريحان<small>Tomato &amp; basil bruschetta</small></span><span class="d-dots"></span><span class="d-price">4.00<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">سمبوسك الجبن المقرمش<small>Crispy cheese sambousek</small></span><span class="d-dots"></span><span class="d-price">3.75<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">شوربة العدس بالكمّون<small>Cumin lentil soup</small></span><span class="d-dots"></span><span class="d-price">3.25<span>د.أ</span></span></div>
+      </div>
+
+      <!-- السلطات -->
+      <div class="menu-cat reveal d1">
+        <h3>السلطات <span class="en">Salads</span></h3>
+        <div class="dish"><span class="d-name">سلطة الحديقة الخضراء<small>Garden greens salad</small></span><span class="d-dots"></span><span class="d-price">4.75<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">كينوا وأفوكادو<small>Quinoa &amp; avocado</small></span><span class="d-dots"></span><span class="d-price">5.50<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">سيزر بالدجاج المشوي<small>Grilled chicken Caesar</small></span><span class="d-dots"></span><span class="d-price">6.00<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">تبّولة بلديّة<small>Traditional tabbouleh</small></span><span class="d-dots"></span><span class="d-price">3.50<span>د.أ</span></span></div>
+      </div>
+
+      <!-- الأطباق الرئيسية -->
+      <div class="menu-cat reveal">
+        <h3>الأطباق الرئيسية <span class="en">Mains</span></h3>
+        <div class="dish"><span class="d-name">سلمون مشوي بصلصة الأعشاب<small>Grilled salmon, herb sauce</small></span><span class="d-dots"></span><span class="d-price">12.90<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">ستيك ريب آي فاخر<small>Prime ribeye steak</small></span><span class="d-dots"></span><span class="d-price">15.50<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">باستا الجمبري بالكريمة<small>Creamy shrimp pasta</small></span><span class="d-dots"></span><span class="d-price">11.00<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">دجاج بالليمون والزعتر<small>Lemon-thyme chicken</small></span><span class="d-dots"></span><span class="d-price">9.75<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">ريزوتو الفطر البري<small>Wild mushroom risotto</small></span><span class="d-dots"></span><span class="d-price">8.50<span>د.أ</span></span></div>
+      </div>
+
+      <!-- الحلويات والمشروبات -->
+      <div class="menu-cat reveal d1">
+        <h3>الحلويات <span class="en">Desserts</span></h3>
+        <div class="dish"><span class="d-name">كنافة نابلسية بالجبن<small>Kunafa Nabulsia</small></span><span class="d-dots"></span><span class="d-price">4.25<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">فوندان الشوكولاتة<small>Chocolate fondant</small></span><span class="d-dots"></span><span class="d-price">4.75<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">تشيز كيك التوت<small>Berry cheesecake</small></span><span class="d-dots"></span><span class="d-price">4.50<span>د.أ</span></span></div>
+
+        <h3 style="margin-top:2rem">المشروبات <span class="en">Drinks</span></h3>
+        <div class="dish"><span class="d-name">ليموناضة بالنعناع<small>Mint lemonade</small></span><span class="d-dots"></span><span class="d-price">2.75<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">قهوة مختصّة<small>Specialty coffee</small></span><span class="d-dots"></span><span class="d-price">2.50<span>د.أ</span></span></div>
+        <div class="dish"><span class="d-name">شاي أعشاب الحديقة<small>Garden herbal tea</small></span><span class="d-dots"></span><span class="d-price">2.25<span>د.أ</span></span></div>
+      </div>
+    </div>
+    <p class="menu-note reveal">قائمةٌ تعريفية للعرض — تُحدّث المكوّنات والأسعار موسميًا. اسألنا عن أطباق اليوم.</p>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section gallery" id="gallery">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:clamp(2.2rem,6vw,3.4rem)" class="reveal">
+      <span class="eyebrow center">أجواؤنا · The Space</span>
+      <h2 class="section-title">لحظاتٌ من الحديقة</h2>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item tall reveal"><img src="./assets/photo-5.jpg" alt="تراس الحديقة تحت العريشة الخشبية والنخيل" loading="lazy" width="1125" height="2000"></div>
+      <div class="gal-item wide reveal d1"><img src="./assets/photo-2.jpg" alt="طبق سلمون مشوي مع خضار وبطاطا" loading="lazy" width="775" height="775"></div>
+      <div class="gal-item reveal d2"><img src="./assets/photo-1.jpg" alt="واجهة Gourmet Garden الزجاجية عند الغروب" loading="lazy" width="1280" height="960"></div>
+      <div class="gal-item reveal"><img src="./assets/photo-3.jpg" alt="المطعم ليلاً من الخارج بإضاءة دافئة" loading="lazy" width="960" height="540"></div>
+      <div class="gal-item wide reveal d1"><img src="./assets/photo-4.jpg" alt="منظر ليلي واسع لواجهة المطعم والنخيل" loading="lazy" width="1280" height="720"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT (hours + map) ============ -->
+<section class="section visit" id="visit">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:clamp(2.2rem,6vw,3.2rem)" class="reveal">
+      <span class="eyebrow center">زورونا · Visit Us</span>
+      <h2 class="section-title">مواعيدنا وموقعنا</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="hours-card reveal">
+        <span class="open-pill"><span class="dot"></span> مفتوح الآن · يوميًا</span>
+        <h3>ساعات العمل</h3>
+        <div class="hours-row"><span class="day">السبت – الخميس</span><span class="time latin" dir="ltr">9:00 AM – 1:00 AM</span></div>
+        <div class="hours-row"><span class="day">الجمعة</span><span class="time latin" dir="ltr">9:00 AM – 1:00 AM</span></div>
+        <div class="addr">
+          <b>العنوان</b>
+          مجمع الكردي، شارع أرجان ٤، عمّان، الأردن<br>
+          <span class="latin" style="direction:ltr;display:inline-block;margin-top:.3rem;font-size:.9rem;color:#9fb0a4">Al Kurdi Complex, Arjan St 4, Amman</span>
+        </div>
+      </div>
+      <div class="map-col reveal d1">
+        <div class="map-wrap" style="flex:1">
+          <iframe src="https://maps.google.com/maps?q=31.9390258,35.87610960000001&z=17&hl=ar&output=embed" title="موقع Gourmet Garden على خرائط جوجل" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <a class="dir-btn" href="https://maps.google.com/?cid=8169431254745108567&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          الاتجاهات · Directions
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="wrap contact-inner">
+    <span class="eyebrow center reveal">تواصلوا معنا · Reserve</span>
+    <h2 class="section-title reveal">احجز طاولتك في الحديقة</h2>
+    <p class="lead reveal d1">راسلنا مباشرةً على واتساب لتأكيد حجزك أو للاستفسار عن أطباق اليوم — نردّ بأسرع وقت.</p>
+    <div class="wa-card reveal d1">
+      <svg class="branch-bg" viewBox="0 0 200 320" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M100 315 C100 250 96 200 80 150 C70 118 60 92 66 58"/><path d="M84 210 C60 196 42 190 24 196"/><path d="M88 168 C112 150 130 146 150 152"/><path d="M70 92 C88 74 100 64 98 40"/></g></svg>
+      <h3>نحن بانتظارك</h3>
+      <p>اضغط الزر وابدأ المحادثة فورًا — بلا تطبيقات إضافية.</p>
+      <a class="wa-btn" href="https://wa.me/962796868221" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.3 15 3.9 13.5 3.9 12 3.9 7.5 7.5 3.9 12 3.9S20.1 7.5 20.1 12 16.5 20.3 12 20.3zM17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.6.1-.2.3-.7 1-.9 1.1-.1.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5-.1-.2-.6-1.5-.9-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.5-.3z"/></svg>
+        تواصل عبر واتساب
+      </a>
+      <div class="phone-line" dir="ltr">+962 7 9686 8221</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="logotype latin">Gourmet <em>Garden</em></div>
+  <div class="sub">جورميه جاردن · مطبخٌ راقٍ في حضن الطبيعة</div>
+  <svg class="branch-div" viewBox="0 0 200 40" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M10 20 H190"/><path d="M100 20 C92 12 86 8 74 9"/><path d="M100 20 C108 12 114 8 126 9"/><path d="M100 20 C96 28 92 32 84 33"/><path d="M100 20 C104 28 108 32 116 33"/></g><g fill="currentColor"><ellipse cx="72" cy="8" rx="5" ry="2.3" transform="rotate(-20 72 8)"/><ellipse cx="128" cy="8" rx="5" ry="2.3" transform="rotate(20 128 8)"/><circle cx="100" cy="20" r="2.4"/></g></svg>
+  <div class="row">
+    مجمع الكردي، شارع أرجان ٤، عمّان، الأردن · <span class="latin" dir="ltr">+962 7 9686 8221</span><br>
+    مفتوح يوميًا · 9:00 ص – 1:00 ص
+  </div>
+  <div class="divider"></div>
+  <div class="credit">Demo by ARO Solutions</div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // sticky header condense
+  var hdr = document.getElementById('hdr');
+  var onScroll = function(){
+    if(window.scrollY > 40){ hdr.classList.add('scrolled'); }
+    else{ hdr.classList.remove('scrolled'); }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // scroll reveal
+  var items = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  // gentle gallery parallax (transform only, rAF-throttled)
+  if(!reduce){
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('.gal-item img'));
+    var ticking = false;
+    var apply = function(){
+      var vh = window.innerHeight;
+      imgs.forEach(function(img){
+        var r = img.getBoundingClientRect();
+        if(r.bottom < 0 || r.top > vh) return;
+        var prog = (r.top + r.height/2 - vh/2) / vh; // -0.5..0.5-ish
+        var shift = Math.max(-14, Math.min(14, prog * -18));
+        img.style.transform = 'scale(1.06) translateY(' + shift.toFixed(1) + 'px)';
+      });
+      ticking = false;
+    };
+    var req = function(){ if(!ticking){ ticking = true; requestAnimationFrame(apply); } };
+    window.addEventListener('scroll', req, {passive:true});
+    window.addEventListener('resize', req, {passive:true});
+    // reset transform on hover handled by CSS :hover overriding? keep simple: CSS hover uses scale(1.08) via class; inline style would win.
+    imgs.forEach(function(img){
+      img.addEventListener('mouseenter', function(){ img.style.transform=''; });
+      img.addEventListener('mouseleave', function(){ req(); });
+    });
+    apply();
+  }
+})();
+</script>
+</body>
+</html>
